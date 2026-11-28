@@ -1,0 +1,9 @@
+﻿# Rust build artifacts
+/target/
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

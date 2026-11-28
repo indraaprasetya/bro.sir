@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Aegis Reader & Element Zapper",
+  "version": "1.0.0",
+  "description": "Ekstensi Chromium MV3 bawaan Aegis: Mode Malam Cerdas, Mode Baca Bersih, dan Penghapus Elemen Pengganggu.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Aegis Reader & Zapper",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

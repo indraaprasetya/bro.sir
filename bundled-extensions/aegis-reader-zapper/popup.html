@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 280px;
+      padding: 16px;
+      background: #0f172a;
+      color: #f8fafc;
+      font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    h2 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #34d399;
+    }
+    p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #334155;
+      border-color: #10b981;
+    }
+    .status {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #6ee7b7;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Aegis Reader &amp; Zapper</h2>
+  <p>Ekstensi Chromium Manifest V3 aktif di engine WebView2.</p>
+  <button id="btn-dark">Aktifkan / Matikan Smart Dark Mode</button>
+  <button id="btn-reader">Mode Fokus Baca (Sembunyikan Clutter)</button>
+  <button id="btn-zap">Element Zapper (Klik Elemen untuk Hapus)</button>
+  <div class="status" id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
