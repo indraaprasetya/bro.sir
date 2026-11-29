@@ -9,25 +9,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
-name = "aegis-browser"
-version = "0.1.0"
-dependencies = [
- "base64",
- "crc32fast",
- "dirs",
- "flate2",
- "serde",
- "serde_json",
- "sha2 0.11.2",
- "tao",
- "url",
- "webview2-com",
- "windows",
- "windows-core",
- "wry",
-]
-
-[[package]]
 name = "atk"
 version = "0.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -114,6 +95,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5"
 dependencies = [
  "objc2",
+]
+
+[[package]]
+name = "bro-sir"
+version = "0.1.0"
+dependencies = [
+ "base64",
+ "crc32fast",
+ "dirs",
+ "flate2",
+ "serde",
+ "serde_json",
+ "sha2 0.11.2",
+ "tao",
+ "url",
+ "webview2-com",
+ "windows",
+ "windows-core",
+ "wry",
 ]
 
 [[package]]

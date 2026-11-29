@@ -10,7 +10,7 @@ async function runInActiveTab(mode) {
       statusEl.textContent = 'Buka halaman web HTTP/HTTPS terlebih dahulu.';
       return;
     }
-    await chrome.tabs.sendMessage(target.id, { type: 'AEGIS_EXT_ACTION', mode });
+    await chrome.tabs.sendMessage(target.id, { type: 'BROSIR_EXT_ACTION', mode });
     statusEl.textContent = 'Berhasil diterapkan pada tab aktif.';
   } catch (err) {
     statusEl.textContent = 'Muat ulang tab web agar skrip ekstensi aktif.';

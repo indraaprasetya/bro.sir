@@ -3,7 +3,7 @@
   let hoveredEl = null;
 
   function toggleDarkMode() {
-    const id = 'aegis-ext-smart-dark';
+    const id = 'brosir-ext-smart-dark';
     const existing = document.getElementById(id);
     if (existing) {
       existing.remove();
@@ -19,7 +19,7 @@
   }
 
   function toggleReaderMode() {
-    const id = 'aegis-ext-reader-focus';
+    const id = 'brosir-ext-reader-focus';
     const existing = document.getElementById(id);
     if (existing) {
       existing.remove();
@@ -85,7 +85,7 @@
 
   if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
     chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-      if (!msg || msg.type !== 'AEGIS_EXT_ACTION') return;
+      if (!msg || msg.type !== 'BROSIR_EXT_ACTION') return;
       if (msg.mode === 'toggle_dark') toggleDarkMode();
       else if (msg.mode === 'toggle_reader') toggleReaderMode();
       else if (msg.mode === 'start_zapper') startZapper();

@@ -456,7 +456,7 @@ impl SecurityShield {
   const injectCwsButton = () => {{
     if (location.hostname !== 'chromewebstore.google.com' && location.hostname !== 'chrome.google.com') return;
     const match = location.pathname.match(/\/([a-p]{{32}})(?:\/|$)/);
-    const existing = document.getElementById('aegis-cws-install-fab');
+    const existing = document.getElementById('brosir-cws-install-fab');
     if (!match) {{
       if (existing) existing.remove();
       return;
@@ -466,9 +466,9 @@ impl SecurityShield {
     if (existing) existing.remove();
 
     const btn = document.createElement('button');
-    btn.id = 'aegis-cws-install-fab';
+    btn.id = 'brosir-cws-install-fab';
     btn.dataset.extId = extId;
-    btn.textContent = '+ Pasang Ekstensi ke Aegis Browser';
+    btn.textContent = '+ Pasang Ekstensi ke bro.sir';
     btn.style.cssText = 'position:fixed;right:24px;bottom:24px;z-index:2147483647;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:999px;padding:12px 20px;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,0.45);cursor:pointer;transition:transform .15s ease;';
     btn.onmouseenter = () => btn.style.transform = 'translateY(-2px)';
     btn.onmouseleave = () => btn.style.transform = 'translateY(0)';

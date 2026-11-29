@@ -297,7 +297,7 @@ impl BrowserApp {
         let Some(src_bundled) = locate_bundled_extension_dir() else {
             return;
         };
-        let dest_bundled = self.extensions_dir.join("aegis-reader-zapper");
+        let dest_bundled = self.extensions_dir.join("brosir-reader-zapper");
         if copy_dir_recursive(&src_bundled, &dest_bundled).is_ok() {
             if let Some(wv) = self.primary_profile_webview() {
                 if let Ok((ext_id, _)) = add_extension_to_profile(&wv, &dest_bundled) {
@@ -325,7 +325,7 @@ impl BrowserApp {
         self.next_tab_id += 1;
 
         let resolved = resolve_omnibox_input(initial_input);
-        let is_newtab = resolved == "aegis://newtab";
+        let is_newtab = resolved == "brosir://newtab";
 
         let init_js = self.shield.read().unwrap().content_initialization_script();
         let shield_for_perms = self.shield.clone();
@@ -484,7 +484,7 @@ impl BrowserApp {
 
         if let Some(active) = self.tabs.iter().find(|t| t.id == target_id) {
             self.window
-                .set_title(&format!("{} — Aegis Chromium Browser", active.title));
+                .set_title(&format!("{} — bro.sir", active.title));
         }
         self.sync_shell_ui();
     }
@@ -499,7 +499,7 @@ impl BrowserApp {
                     self.cached_extensions.len(),
                 );
                 let _ = first.webview.load_html(&html);
-                first.url = "aegis://newtab".to_string();
+                first.url = "brosir://newtab".to_string();
                 first.title = "Tab Baru".to_string();
             }
             self.sync_shell_ui();
@@ -526,10 +526,10 @@ impl BrowserApp {
         let ext_len = self.cached_extensions.len();
 
         if let Some(tab) = self.tabs.iter_mut().find(|t| t.id == self.active_tab_id) {
-            if target_url == "aegis://newtab" {
+            if target_url == "brosir://newtab" {
                 let html = ui::new_tab_html(tab.incognito, blocked_total, ext_len);
                 let _ = tab.webview.load_html(&html);
-                tab.url = "aegis://newtab".to_string();
+                tab.url = "brosir://newtab".to_string();
                 tab.title = if tab.incognito {
                     "Tab Privat".to_string()
                 } else {
@@ -605,7 +605,7 @@ impl BrowserApp {
         };
 
         if let Ok(json) = serde_json::to_string(&payload) {
-            let script = format!("window.__aegisSync && window.__aegisSync({json});");
+            let script = format!("window.__brosirSync && window.__brosirSync({json});");
             let _ = self.chrome_webview.evaluate_script(&script);
         }
     }
@@ -613,7 +613,7 @@ impl BrowserApp {
     fn notify_shell(&self, msg: &str, is_error: bool) {
         if let Ok(escaped) = serde_json::to_string(msg) {
             let err_lit = if is_error { "true" } else { "false" };
-            let script = format!("window.__aegisNotify && window.__aegisNotify({escaped}, {err_lit});");
+            let script = format!("window.__brosirNotify && window.__brosirNotify({escaped}, {err_lit});");
             let _ = self.chrome_webview.evaluate_script(&script);
         }
     }
@@ -835,7 +835,7 @@ impl BrowserApp {
                         "focus_omnibox" => {
                             let _ = self.chrome_webview.focus();
                             let _ = self.chrome_webview.evaluate_script(
-                                "window.__aegisFocusOmnibox && window.__aegisFocusOmnibox();",
+                                "window.__brosirFocusOmnibox && window.__brosirFocusOmnibox();",
                             );
                         }
                         _ => {}
@@ -908,7 +908,7 @@ fn attach_tab_security_hooks(
                     .read().unwrap()
                     .should_block_request(&req_uri, page_host.as_deref())
                 {
-                    let reason = HSTRING::from("Blocked by Aegis Shield");
+                    let reason = HSTRING::from("Blocked by bro.sir Shield");
                     let headers = HSTRING::from("Content-Type: text/plain\r\n");
                     if let Ok(resp) = env_net.CreateWebResourceResponse(None, 403, &reason, &headers)
                     {
@@ -975,8 +975,8 @@ fn attach_tab_security_hooks(
 
 fn resolve_omnibox_input(raw: &str) -> String {
     let trimmed = raw.trim();
-    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("aegis://newtab") {
-        return "aegis://newtab".to_string();
+    if trimmed.is_empty() || trimmed.eq_ignore_ascii_case("brosir://newtab") {
+        return "brosir://newtab".to_string();
     }
 
     let lower = trimmed.to_ascii_lowercase();
@@ -1005,7 +1005,7 @@ fn resolve_omnibox_input(raw: &str) -> String {
 fn app_data_root() -> PathBuf {
     dirs::data_local_dir()
         .unwrap_or_else(|| PathBuf::from("."))
-        .join("AegisBrowser")
+        .join("bro.sir")
 }
 
 fn locate_bundled_extension_dir() -> Option<PathBuf> {
@@ -1013,13 +1013,13 @@ fn locate_bundled_extension_dir() -> Option<PathBuf> {
         for ancestor in exe.ancestors().take(5) {
             let candidate = ancestor
                 .join("bundled-extensions")
-                .join("aegis-reader-zapper");
+                .join("brosir-reader-zapper");
             if candidate.join("manifest.json").is_file() {
                 return Some(candidate);
             }
         }
     }
-    let cwd_cand = PathBuf::from("bundled-extensions").join("aegis-reader-zapper");
+    let cwd_cand = PathBuf::from("bundled-extensions").join("brosir-reader-zapper");
     if cwd_cand.join("manifest.json").is_file() {
         return Some(cwd_cand);
     }
@@ -1043,7 +1043,7 @@ fn copy_dir_recursive(src: &Path, dst: &Path) -> std::io::Result<()> {
 
 fn run_self_test() -> Result<(), String> {
     let ver = wry::webview_version().map_err(|e| format!("WebView2 runtime error: {e}"))?;
-    let temp_root = std::env::temp_dir().join("AegisBrowserSelfTest");
+    let temp_root = std::env::temp_dir().join("BroSirSelfTest");
     let _ = fs::remove_dir_all(&temp_root);
     fs::create_dir_all(&temp_root).map_err(|e| e.to_string())?;
 
@@ -1137,11 +1137,11 @@ fn main() {
     let proxy = event_loop.create_proxy();
 
     let window = WindowBuilder::new()
-        .with_title("Aegis Chromium Browser")
+        .with_title("bro.sir")
         .with_inner_size(LogicalSize::new(1280.0, 820.0))
         .with_min_inner_size(LogicalSize::new(720.0, 480.0))
         .build(&event_loop)
-        .expect("Gagal membuat jendela native Aegis Browser");
+        .expect("Gagal membuat jendela native bro.sir");
 
     let mut shell_context = WebContext::new(Some(shell_data_dir));
     let proxy_shell = proxy.clone();
@@ -1218,12 +1218,12 @@ fn main() {
                 } => app.handle_content_ipc(tab_id, &origin_url, &body),
                 AppEvent::TabTitleChanged { tab_id, title } => {
                     if let Some(tab) = app.tabs.iter_mut().find(|t| t.id == tab_id) {
-                        if tab.url != "aegis://newtab" && !title.trim().is_empty() {
+                        if tab.url != "brosir://newtab" && !title.trim().is_empty() {
                             tab.title = title.clone();
                         }
                         if tab_id == app.active_tab_id {
                             app.window
-                                .set_title(&format!("{} — Aegis Chromium Browser", tab.title));
+                                .set_title(&format!("{} — bro.sir", tab.title));
                         }
                     }
                     app.sync_shell_ui();

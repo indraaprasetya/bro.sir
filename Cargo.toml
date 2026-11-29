@@ -1,8 +1,8 @@
 [package]
-name = "aegis-browser"
+name = "bro-sir"
 version = "0.1.0"
 edition = "2024"
-description = "Secure, lightweight, fast Chromium-based browser with native extension support"
+description = "bro.sir — Secure, lightweight, fast Chromium-based browser with native extension support"
 
 [dependencies]
 base64 = "0.23"

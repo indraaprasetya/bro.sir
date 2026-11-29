@@ -6,7 +6,7 @@ pub fn chrome_shell_html() -> &'static str {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aegis Browser Shell</title>
+<title>bro.sir Shell</title>
 <style>
   :root {
     --bg-0: #090d16;
@@ -463,7 +463,7 @@ pub fn chrome_shell_html() -> &'static str {
 <body>
   <!-- Tab Strip -->
   <div class="tabbar">
-    <div class="brand-pill" title="Aegis Chromium Native Browser">AEGIS</div>
+    <div class="brand-pill" title="bro.sir Chromium Native Browser">bro.sir</div>
     <div class="tabs-scroll" id="tabs-container"></div>
     <button class="icon-btn" id="btn-new-tab" title="Tab Baru (Ctrl+T)">+ Tab</button>
     <button class="icon-btn private-btn" id="btn-new-private" title="Tab Privat Terisolasi (Ctrl+Shift+N)">+ Privat</button>
@@ -475,7 +475,7 @@ pub fn chrome_shell_html() -> &'static str {
     <button class="icon-btn" id="btn-back" title="Kembali">&#8592;</button>
     <button class="icon-btn" id="btn-forward" title="Maju">&#8594;</button>
     <button class="icon-btn" id="btn-reload" title="Muat Ulang (Ctrl+R)">&#8635;</button>
-    <button class="icon-btn" id="btn-home" title="Halaman Mulai Aegis">&#8962;</button>
+    <button class="icon-btn" id="btn-home" title="Halaman Mulai bro.sir">&#8962;</button>
 
     <div class="omnibox-wrap">
       <span class="lock-indicator" id="security-badge">AMAN</span>
@@ -497,7 +497,7 @@ pub fn chrome_shell_html() -> &'static str {
     <div class="drawer-card">
       <div class="drawer-header">
         <div>
-          <h2>Aegis Security &amp; Privacy Shield</h2>
+          <h2>bro.sir Security &amp; Privacy Shield</h2>
           <div class="drawer-sub">Proteksi level jaringan Chromium (WebResourceRequested + Anti-Fingerprinting + Isolasi Izin)</div>
         </div>
         <button class="btn" onclick="closeDrawers()">Tutup</button>
@@ -720,7 +720,7 @@ pub fn chrome_shell_html() -> &'static str {
   }
 
   // Called from Rust via evaluate_script
-  window.__aegisSync = function(nextState) {
+  window.__brosirSync = function(nextState) {
     appState = nextState;
 
     // Render tabs
@@ -746,7 +746,7 @@ pub fn chrome_shell_html() -> &'static str {
     const omni = document.getElementById('omnibox');
     if (activeTab && document.activeElement !== omni) {
       omni.value = activeTab.url.startsWith('data:') || activeTab.url === 'about:blank'
-        ? 'aegis://newtab'
+        ? 'brosir://newtab'
         : activeTab.url;
     }
 
@@ -829,14 +829,14 @@ pub fn chrome_shell_html() -> &'static str {
     }
   };
 
-  window.__aegisNotify = function(msg, isError) {
+  window.__brosirNotify = function(msg, isError) {
     if (!activeDrawer) {
       openDrawer('plugins');
     }
     showBanner(msg, !!isError);
   };
 
-  window.__aegisFocusOmnibox = function() {
+  window.__brosirFocusOmnibox = function() {
     closeDrawers();
     const omni = document.getElementById('omnibox');
     omni.focus();
@@ -858,7 +858,7 @@ pub fn chrome_shell_html() -> &'static str {
   document.getElementById('btn-back').onclick = () => { closeDrawers(); sendCmd({ cmd: 'nav_back' }); };
   document.getElementById('btn-forward').onclick = () => { closeDrawers(); sendCmd({ cmd: 'nav_forward' }); };
   document.getElementById('btn-reload').onclick = () => { closeDrawers(); sendCmd({ cmd: 'nav_reload' }); };
-  document.getElementById('btn-home').onclick = () => { closeDrawers(); sendCmd({ cmd: 'navigate', input: 'aegis://newtab' }); };
+  document.getElementById('btn-home').onclick = () => { closeDrawers(); sendCmd({ cmd: 'navigate', input: 'brosir://newtab' }); };
   document.getElementById('btn-plugins').onclick = () => openDrawer('plugins');
   document.getElementById('btn-shield').onclick = () => openDrawer('shield');
 
@@ -889,7 +889,7 @@ pub fn new_tab_html(incognito: bool, blocked_total: u64, ext_count: usize) -> St
     let mode_title = if incognito {
         "Mode Privat Terisolasi (InPrivate RAM)"
     } else {
-        "Aegis Secure Chromium Browser"
+        "bro.sir"
     };
     let accent = if incognito { "#8b5cf6" } else { "#10b981" };
     let subtitle = if incognito {
